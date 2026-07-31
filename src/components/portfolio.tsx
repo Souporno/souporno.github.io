@@ -58,6 +58,7 @@ type Project = {
   tools: string;
   links?: { label: string; href: string }[];
   team?: string;
+  tableau?: { url: string; label?: string };
 };
 
 const projects: Project[] = [
@@ -161,6 +162,10 @@ const projects: Project[] = [
     ],
     tools: "Snowflake · SQL (ETL & dimensional modeling) · Tableau · Python",
     links: [{ label: "View on GitHub", href: "https://github.com/Souporno/store-analysis" }],
+    tableau: {
+      url: "https://public.tableau.com/views/IMT577_DW_Souporno_Ghosh_Dashboard_Story/Dashboard1",
+      label: "View on Tableau Public",
+    },
   },
   {
     id: "openalex",
@@ -893,6 +898,7 @@ function ProjectCard({ project }: { project: Project }) {
               </p>
             </section>
           ))}
+          {project.tableau && <TableauEmbed viz={project.tableau} />}
           <div className="border-t border-border pt-4 space-y-2 text-sm">
             <div>
               <span className="text-muted-foreground">Tools · </span>
