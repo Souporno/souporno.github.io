@@ -62,6 +62,7 @@ type Project = {
 };
 
 const projects: Project[] = [
+// placeholder-anchor
   {
     id: "synthetic-gan",
     number: "01",
