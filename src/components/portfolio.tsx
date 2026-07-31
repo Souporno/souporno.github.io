@@ -61,8 +61,45 @@ type Project = {
   tableau?: { url: string; label?: string };
 };
 
+function TableauEmbed({ viz }: { viz: { url: string; label?: string } }) {
+  const holder = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const SRC = "https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
+    if (!document.querySelector(`script[src="${SRC}"]`)) {
+      const s = document.createElement("script");
+      s.type = "module";
+      s.src = SRC;
+      document.head.appendChild(s);
+    }
+  }, []);
+
+  return (
+    <div className="border-t border-border pt-4">
+      <h4 className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+        Live Dashboard
+      </h4>
+      <div
+        ref={holder}
+        className="rounded-lg border border-border bg-card overflow-hidden shadow-sm"
+        dangerouslySetInnerHTML={{
+          __html: `<tableau-viz src="${viz.url}" toolbar="bottom" hide-tabs style="width:100%"></tableau-viz>`,
+        }}
+      />
+      <a
+        href={viz.url}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+      >
+        {viz.label ?? "View on Tableau Public"}
+        <ArrowUpRight className="h-3.5 w-3.5" />
+      </a>
+    </div>
+  );
+}
+
 const projects: Project[] = [
-// placeholder-anchor
   {
     id: "synthetic-gan",
     number: "01",
