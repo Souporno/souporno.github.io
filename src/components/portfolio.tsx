@@ -1106,7 +1106,7 @@ function AboutSection() {
         <div className="md:sticky md:top-24">
           <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-primary/40 bg-secondary/50 shadow-lg shadow-primary/5">
             <img
-              src="/G Soup.JPG"
+              src="/Soup_Lovable.jpeg"
               alt="Souporno Ghosh"
               className="w-full h-full object-cover"
             />
