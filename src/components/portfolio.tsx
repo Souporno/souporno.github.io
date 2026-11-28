@@ -1199,6 +1199,8 @@ type PathParent = {
   location: string;
   startDec: number;
   endDec: number;
+  // Optional override for the top year anchor, e.g. "Present".
+  endLabel?: string;
   children: PathChild[];
   achievements: PathAchievement[];
 };
@@ -1206,6 +1208,36 @@ type PathParent = {
 const decOf = (y: number, m: number) => y + (m - 1) / 12;
 
 const pathParents: PathParent[] = [
+  {
+    kind: "professional",
+    label: "Ford Motor Company",
+    subLabel:
+      "Talent Management Co-op · Talent Analytics & People Strategy · Aug 2026 – Present",
+    location: "Dearborn, MI",
+    startDec: decOf(2026, 8),
+    endDec: decOf(2026, 11),
+    endLabel: "Present",
+    children: [
+      {
+        title: "Talent Management Co-op",
+        org: "Ford Motor Company",
+        startDec: decOf(2026, 8),
+        endDec: decOf(2026, 11),
+        period: "Aug 2026 – Present",
+        notes:
+          "Led psychometric validation of Ford's performance-behavior survey (EFA, CFA, polychoric correlations, McDonald's omega) across a 65,000+ employee population. Ran regression analyses linking leadership behaviors to performance outcomes. Delivered executive-ready insights to the Chief People Officer and enterprise Talent leadership team — producing early CHRO-level findings within the first week.",
+      },
+    ],
+    achievements: [
+      {
+        title: "CHRO-Level Insights — Week 1",
+        period: "Aug 2026",
+        dateDec: decOf(2026, 8),
+        notes:
+          "Delivered executive-ready insights to the Chief People Officer and enterprise Talent leadership team, producing early CHRO-level findings within the first week.",
+      },
+    ],
+  },
   {
     kind: "academic",
     label: "University of Washington iSchool",
@@ -1590,7 +1622,7 @@ function PathTabInner() {
                     <div className="absolute top-0 -translate-y-1/2 flex items-center gap-1.5">
                       <span className="h-px w-3 bg-foreground/50" />
                       <span className="font-mono text-[12px] text-muted-foreground bg-background px-1.5 py-0.5 rounded">
-                        {topYear}
+                        {p.endLabel ?? topYear}
                       </span>
                       <span className="h-px w-3 bg-foreground/50" />
                     </div>
