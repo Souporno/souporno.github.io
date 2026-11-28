@@ -1065,30 +1065,34 @@ function AboutSection() {
         </h2>
         <div className="space-y-5 text-lg leading-relaxed text-foreground/85">
           <p>
-            I'm a People Analytics professional currently working as a Talent Management
-            Co-op at Ford Motor Company, where I analyze workforce, talent, and
-            performance-behavior data across a 65,000+ employee population — including
-            psychometric validation, factor analysis, and regression analyses that inform
-            CHRO-level talent decisions.
+            My work sits at the intersection of People, Data, and Strategy.
           </p>
           <p>
-            My work sits at the intersection of workforce data, behavioral science, and
-            decision support. I bring 4+ years of experience across analytics, consulting,
-            and enterprise technology — including work with Apple Retail systems, Arizona
-            Public Services, the UW People Analytics Research Lab, and a Salesforce
-            Workforce Intelligence capstone.
+            I'm drawn to problems where human behavior, organizational systems, and business
+            outcomes overlap &mdash; questions like why employees stay, how teams perform,
+            where processes break down, and how better data can help leaders make more
+            thoughtful decisions.
           </p>
           <p>
-            I’m drawn to problems where human behavior, organizational systems, and business outcomes overlap with questions like why employees stay, how teams perform, where processes break down, and how better data can help leaders make more thoughtful decisions.
+            I bring a mix of technical depth and business judgment: building SQL/Python
+            pipelines, designing Tableau dashboards, validating messy workforce datasets,
+            developing KPI frameworks, and translating complex analysis into clear
+            recommendations for stakeholders.
           </p>
           <p>
-            I bring a mix of technical depth and business judgment: building SQL/Python pipelines, designing Tableau dashboards, validating messy workforce datasets, developing KPI frameworks, and translating complex analysis into clear recommendations for stakeholders.
+            Most recently, I've been a Talent Management Co-op at Ford Motor Company, where I
+            analyze workforce, talent, and performance-behavior data across a 65,000+ employee
+            population. My work there includes psychometric validation of Ford's
+            performance-behavior survey (EFA, CFA, polychoric correlations, McDonald's omega),
+            regression analyses linking leadership behaviors to performance outcomes, and
+            translating findings into executive-ready insights for the Chief People Officer and
+            enterprise Talent leadership team. Before Ford, my work included HRIS and engagement
+            data analysis, attrition modeling, workforce segmentation, and a Salesforce Workforce
+            Intelligence capstone on redesigning manager nudging systems.
           </p>
           <p>
-            Most recently, my work has focused on people analytics, workforce intelligence, and AI-enabled decision support, including HRIS and engagement data analysis, attrition modeling, workforce segmentation, and a Salesforce Workforce Intelligence capstone on manager nudges.
-          </p>
-          <p>
-            At the core, I care about making data useful: not just accurate, but understandable, actionable, and responsible.
+            At the core, I care about making data useful: not just accurate, but understandable,
+            actionable, and responsible.
           </p>
           <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div>
