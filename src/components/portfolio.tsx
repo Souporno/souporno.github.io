@@ -46,6 +46,7 @@ type Project = {
   id: string;
   number: string;
   title: string;
+  image: string;
   tagline: string;
   tags: string[];
   categories: Category[];
@@ -103,6 +104,7 @@ const projects: Project[] = [
   {
     id: "synthetic-gan",
     number: "01",
+    image: "/Synthetic%20Data%20Generation.png",
     title: "Synthetic Data Generation using GANs",
     tagline: "Privacy-safe people analytics through generative models.",
     tags: ["People Analytics", "Machine Learning", "Python"],
@@ -139,6 +141,7 @@ const projects: Project[] = [
   {
     id: "foodprints",
     number: "02",
+    image: "/Foodprints.png",
     title: "Foodprints — Restaurant Market Intelligence",
     tagline: "Turning 30,000+ Uber Eats records into a market-entry decision tool.",
     tags: ["Data Visualization", "Tableau", "UX Research"],
@@ -173,6 +176,7 @@ const projects: Project[] = [
   {
     id: "store-analysis",
     number: "03",
+    image: "/Store%20Analysis.png",
     title: "Store Analysis — Retail Business Intelligence",
     tagline: "An end-to-end BI stack from raw transactions to executive dashboards.",
     tags: ["Data Warehousing", "SQL", "Snowflake", "Tableau"],
@@ -208,6 +212,7 @@ const projects: Project[] = [
   {
     id: "openalex",
     number: "04",
+    image: "/Faculty%20Trend.png",
     title: "OpenAlex Faculty Trend Analysis (LPA + LGCA)",
     tagline: "Does publication output actually predict academic promotion?",
     tags: ["People Analytics", "Python", "I/O Psychology", "Tableau"],
@@ -261,6 +266,7 @@ const projects: Project[] = [
   {
     id: "okidoki",
     number: "05",
+    image: "/OkiDoki.jpeg",
     title: "OkiDoki — Healthcare Worker Well-being Platform",
     tagline: "Detecting burnout before it becomes attrition.",
     tags: ["People Analytics", "Product Design", "Case Competition"],
@@ -319,6 +325,7 @@ const projects: Project[] = [
   {
     id: "workday",
     number: "06",
+    image: "/Workday.jpeg",
     title: "Workday — Global Growth Strategy",
     tagline: "From $8.45B to $13.22B by FY2027 — a three-OKR product strategy.",
     tags: ["Product Strategy", "SaaS", "People Analytics"],
@@ -378,6 +385,7 @@ const projects: Project[] = [
   {
     id: "elderease",
     number: "07",
+    image: "/ElderEase.jpeg",
     title: "ElderEase — On-Demand Non-Medical Senior Care Platform",
     tagline: "A single platform for everyday non-medical senior care.",
     tags: ["Product Strategy", "Market Sizing", "Entrepreneurship"],
@@ -411,6 +419,7 @@ const projects: Project[] = [
   {
     id: "salesforce-capstone",
     number: "08",
+    image: "/Talent.jpeg",
     title: "From Metric Dumps to Manager Action: Talent Nudging System",
     tagline: "A governance framework for Salesforce workforce nudges.",
     tags: ["People Analytics", "Product Strategy", "Behavioral Science"],
@@ -716,35 +725,6 @@ const timeline: TimelineEntry[] = [
   },
 ];
 
-function useProjectImage(id: string): [string | null, (file: File) => void, () => void] {
-  const key = `portfolio-img:${id}`;
-  const [img, setImg] = useState<string | null>(null);
-  useEffect(() => {
-    try {
-      const v = localStorage.getItem(key);
-      if (v) setImg(v);
-    } catch {}
-  }, [key]);
-  const setFromFile = (file: File) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const url = reader.result as string;
-      setImg(url);
-      try {
-        localStorage.setItem(key, url);
-      } catch {}
-    };
-    reader.readAsDataURL(file);
-  };
-  const clear = () => {
-    setImg(null);
-    try {
-      localStorage.removeItem(key);
-    } catch {}
-  };
-  return [img, setFromFile, clear];
-}
-
 type Attachment = { id: string; name: string; type: string; dataUrl: string };
 
 function useProjectAttachments(
@@ -789,8 +769,6 @@ function useProjectAttachments(
 
 function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
-  const [img, setImg, clearImg] = useProjectImage(project.id);
-  const fileRef = useRef<HTMLInputElement>(null);
   const attachRef = useRef<HTMLInputElement>(null);
   const [attachments, addAttachments, removeAttachment] = useProjectAttachments(project.id);
   const inProgress = project.badge === "In Progress";
@@ -805,44 +783,11 @@ function ProjectCard({ project }: { project: Project }) {
               In Progress
             </span>
           )}
-          {img ? (
-            <img src={img} alt={project.title} className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground/60">
-              <ImagePlus className="h-8 w-8 mb-1" />
-              <span className="text-xs uppercase tracking-widest">Click to upload</span>
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            className="absolute inset-0 flex items-center justify-center bg-foreground/0 hover:bg-foreground/30 transition-colors text-background opacity-0 hover:opacity-100"
-            aria-label="Upload project image"
-          >
-            <span className="inline-flex items-center gap-2 text-sm font-medium bg-background/90 text-foreground px-3 py-1.5 rounded-full">
-              <ImagePlus className="h-4 w-4" /> {img ? "Replace image" : "Upload image"}
-            </span>
-          </button>
-          {img && (
-            <button
-              type="button"
-              onClick={clearImg}
-              className="absolute top-2 right-2 bg-background/90 text-foreground rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
-              aria-label="Remove image"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) setImg(f);
-              e.target.value = "";
-            }}
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover select-none"
+            draggable={false}
           />
         </div>
         <div className="flex flex-col flex-1 p-6">
