@@ -999,7 +999,8 @@ function HomeTab({ go }: { go: (t: TabKey) => void }) {
         Souporno Ghosh
       </h1>
       <p className="mt-6 font-serif text-2xl md:text-3xl text-foreground/90 italic">
-        Turning workforce data into decisions that matter.
+        Talent Management Co-op @ Ford Motor Company · People Analytics · MSIM '26,
+        University of Washington
       </p>
       <p className="mt-6 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
         MSIM graduate of the University of Washington · Open to full-time opportunities in
@@ -1064,7 +1065,18 @@ function AboutSection() {
         </h2>
         <div className="space-y-5 text-lg leading-relaxed text-foreground/85">
           <p>
-            My work sits at the intersection of People, Data, and Strategy.
+            I'm a People Analytics professional currently working as a Talent Management
+            Co-op at Ford Motor Company, where I analyze workforce, talent, and
+            performance-behavior data across a 65,000+ employee population — including
+            psychometric validation, factor analysis, and regression analyses that inform
+            CHRO-level talent decisions.
+          </p>
+          <p>
+            My work sits at the intersection of workforce data, behavioral science, and
+            decision support. I bring 4+ years of experience across analytics, consulting,
+            and enterprise technology — including work with Apple Retail systems, Arizona
+            Public Services, the UW People Analytics Research Lab, and a Salesforce
+            Workforce Intelligence capstone.
           </p>
           <p>
             I’m drawn to problems where human behavior, organizational systems, and business outcomes overlap with questions like why employees stay, how teams perform, where processes break down, and how better data can help leaders make more thoughtful decisions.
