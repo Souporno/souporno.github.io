@@ -1100,58 +1100,17 @@ function HomeTab({ go }: { go: (t: TabKey) => void }) {
 }
 
 function AboutSection() {
-  const [photo, setPhoto, clearPhoto] = useProjectImage("home-portrait");
-  const photoRef = useRef<HTMLInputElement>(null);
   return (
     <section className="mt-20 md:mt-24 grid grid-cols-12 gap-8 md:gap-12 border-t border-border pt-16">
       <div className="col-span-12 md:col-span-4">
         <div className="md:sticky md:top-24">
-          <button
-            type="button"
-            onClick={() => photoRef.current?.click()}
-            className="group relative block w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-primary/40 bg-secondary/50 shadow-lg shadow-primary/5 hover:border-primary/70 hover:shadow-primary/10 transition-all"
-            aria-label={photo ? "Replace portrait photo" : "Upload portrait photo"}
-          >
-            {photo ? (
-              <img
-                src={photo}
-                alt="Souporno Ghosh"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground/70 bg-muted/40">
-                <ImagePlus className="h-10 w-10 mb-2" />
-                <span className="text-xs uppercase tracking-widest">Click to upload photo</span>
-              </div>
-            )}
-            {photo && (
-              <span className="absolute inset-0 flex items-center justify-center bg-foreground/0 group-hover:bg-foreground/30 transition-colors opacity-0 group-hover:opacity-100">
-                <span className="inline-flex items-center gap-2 text-sm font-medium bg-background/90 text-foreground px-3 py-1.5 rounded-full">
-                  <ImagePlus className="h-4 w-4" /> Replace photo
-                </span>
-              </span>
-            )}
-          </button>
-          {photo && (
-            <button
-              type="button"
-              onClick={clearPhoto}
-              className="mt-2 text-xs text-muted-foreground hover:text-destructive"
-            >
-              Remove photo
-            </button>
-          )}
-          <input
-            ref={photoRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) setPhoto(f);
-              e.target.value = "";
-            }}
-          />
+          <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-primary/40 bg-secondary/50 shadow-lg shadow-primary/5">
+            <img
+              src="/G Soup.JPG"
+              alt="Souporno Ghosh"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </div>
       <div className="col-span-12 md:col-span-8">
